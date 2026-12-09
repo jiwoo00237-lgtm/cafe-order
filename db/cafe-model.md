@@ -31,7 +31,7 @@ DAY 34~42에는 주문 하나를 Firestore 문서 하나로 저장했습니다.
 
 ## 4. 관계
 
-- 주문 하나에 담긴 메뉴 여럿 — orders와 order_items는 	1 : N
+- 주문 하나에 담긴 메뉴 여럿 — orders와 order_items는 1 : N
 - 메뉴 하나도 여러 주문에 담김 — menus와 orders는 N : M (가운데 order_items가 둘을 이음)
 
 ## 5. 1번 주문을 테이블에 담으면
