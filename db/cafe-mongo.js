@@ -36,16 +36,16 @@ db.orders.insertOne({
 
 // ③ 조건으로 읽기 — 커피 가운데 4500원 이상, 이름과 값만
 db.menus.find(
-  { category: "커피", price: { TODO 3: 4500 } },
+  { category: "커피", price: { $gte: 4500 } },
   { name: 1, price: 1, _id: 0 }
 )
 
 // ④ 문서 안의 필드로 읽기 — 소금빵이 담긴 주문의 합계
-db.orders.find({ TODO 4: "소금빵" }, { total: 1, _id: 0 })
+db.orders.find({ "items.name": "소금빵" }, { total: 1, _id: 0 })
 
 // ⑤ 고치기 — 아메리카노 값을 4200원으로
-db.menus.updateOne({ name: "아메리카노" }, { TODO 5: { price: 4200 } })
+db.menus.updateOne({ name: "아메리카노" }, { $set: { price: 4200 } })
 
 // ⑥ 지우기 — 유자차를 지우고 남은 메뉴 수
-db.menus.TODO 6({ name: "유자차" })
+db.menus.deleteOne({ name: "유자차" })
 db.menus.countDocuments({})
