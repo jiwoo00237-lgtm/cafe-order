@@ -7,7 +7,7 @@
 use oz_cafe
 
 // ① 넣기(여럿) — 메뉴 일곱 (db/cafe.sql의 menus와 같은 값, _id는 메뉴 번호)
-db.menus.TODO 1([
+db.menus.insertMany([
   { _id: 1, name: "아메리카노", price: 4000, category: "커피",
     description: "깊고 고소한 기본 커피" },
   { _id: 2, name: "카페 라테", price: 4500, category: "커피",
@@ -25,7 +25,7 @@ db.menus.TODO 1([
 ])
 
 // ② 넣기(하나) — 1번 주문 : 담은 메뉴는 items 배열에, 합계 · 주문한 때와 함께
-db.orders.TODO 2({
+db.orders.insertOne({
   items: [
     { menuId: 1, name: "아메리카노", price: 4000 },
     { menuId: 6, name: "소금빵", price: 3500 }
